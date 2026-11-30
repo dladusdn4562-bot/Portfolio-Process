@@ -31,6 +31,7 @@
   let denim, teeth, pull;
   let pageLoaded = document.readyState === 'complete';
   window.addEventListener('load', () => { pageLoaded = true; });
+  setTimeout(() => { pageLoaded = true; }, 6000); // 안전장치 : 외부 폰트 등이 늦어도 6초 뒤엔 인트로가 계속 진행
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
