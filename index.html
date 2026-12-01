@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>임연우 | Design Portfolio</title>
+  <title>임연우/랜딩페이지</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,10 @@
   <div class="intro" id="intro" aria-label="로딩 중, 클릭하면 건너뜁니다">
     <canvas class="intro__canvas" id="introCanvas"></canvas>
     <p class="intro__percent" id="introPercent">0 %</p>
-    <p class="intro__skip">CLICK TO SKIP</p>
+    <!-- 바닥 솔기에 박힌 직조 태그 (INDEX 태그와 같은 원단) — 누르면 인트로를 빠르게 넘김 -->
+    <button class="intro__skip" type="button" aria-label="인트로 건너뛰기">
+      <span class="intro__skip-label">SKIP</span>
+    </button>
   </div>
 
   <!-- ===== 고정 메뉴 : 청바지 직조 태그 ===== -->
@@ -29,7 +32,7 @@
       <li><a href="#hero">HOME</a></li>
       <li><a href="#about">ABOUT</a></li>
       <li><a href="#projects">PROJECT</a></li>
-      <li><a href="#footer">CONTACT</a></li>
+      <li><a href="#footer">FINISH</a></li>
     </ul>
   </nav>
 
@@ -159,14 +162,16 @@
 
   <!-- ===== 5. 푸터 ===== -->
   <footer class="footer" id="footer">
-    <img class="footer__bg" src="images/footer-bg.png" alt="" />
+    <!-- 지퍼 닫힘 연출 : 인트로 되감기 (JS 가 그림) / 지퍼 안쪽은 우선 흰 배경 -->
+    <canvas class="footer__zip" id="footerZip" aria-hidden="true"></canvas>
     <div class="footer__emb" id="footerEmb">
-      <p class="footer__text">사용자를 위해 고민하는 디자이너 임연우</p>
-      <!-- JS 가 이 문장을 미싱 박음질 SVG 로 그려 넣음 -->
+      <p class="footer__text">한 땀 한 땀, 사용자를 위해 고민하는 디자이너 임연우</p>
+      <!-- 지퍼가 다 잠기면 JS 가 이 문장을 미싱 박음질 SVG 로 새김 (js/footer-stitch-paths.js) -->
     </div>
   </footer>
 
   <script src="js/footer-stitch-paths.js"></script>
+  <script src="js/footer-embroidery.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

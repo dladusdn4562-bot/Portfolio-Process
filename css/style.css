@@ -13,6 +13,8 @@
   --c-gray: #e3e3e3;
   --ease-out: cubic-bezier(.22, .61, .36, 1);
   --container: 1440px;
+  --tag-red: #c4161c;       /* 직조 태그 (INDEX 메뉴 · SKIP) */
+  --tag-cloth: #f6f3ec;
 }
 
 *,
@@ -65,25 +67,76 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
+/* SKIP : 원단 위에 박음질로 달린 직조 태그 (INDEX 태그와 같은 원단) */
 .intro__skip {
   position: absolute;
-  right: 32px;
-  bottom: 28px;
-  font-size: 12px;
-  letter-spacing: .2em;
-  color: rgba(255, 255, 255, .45);
-  pointer-events: none;
-  transition: opacity .4s;
+  right: 72px;
+  bottom: 72px;
+  display: grid;
+  place-items: center;
+  min-width: 136px;
+  padding: 20px 32px 32px;  /* 아래쪽은 접혀 박힌 부분 */
+  border: 0;
+  border-radius: 3px;
+  font-family: 'Pretendard', sans-serif;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, .06),
+    6px 8px 16px rgba(0, 0, 0, .35),
+    1px 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .35s var(--ease-out), box-shadow .35s, opacity .4s;
 }
 
-.intro.is-done .intro__skip { opacity: 0; }
+/* 아래쪽 접힌 부분 + 박음질 */
+.intro__skip::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .16), rgba(0, 0, 0, 0));
+}
+
+.intro__skip::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 11px;
+  border-bottom: 1.5px dashed rgba(184, 116, 42, .9);
+}
+
+.intro__skip-label {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  line-height: 1;
+  padding-left: .16em; /* 자간 때문에 오른쪽으로 쏠리는 것 보정 */
+}
+
+/* 호버 / 키보드 포커스 : 살짝 들려 올라옴 */
+.intro__skip:hover,
+.intro__skip:focus-visible {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, .06),
+    10px 14px 24px rgba(0, 0, 0, .38),
+    1px 1px 2px rgba(0, 0, 0, .25);
+}
+
+.intro__skip:focus-visible { outline: 2px solid var(--tag-red); outline-offset: 3px; }
+
+.intro.is-done .intro__skip { opacity: 0; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .intro__skip { right: 24px; bottom: 40px; min-width: 100px; padding: 15px 22px 26px; }
+  .intro__skip-label { font-size: 19px; }
+}
 
 /* =========================================================
    고정 메뉴 — 화면 오른쪽 솔기에 박힌 청바지 직조 태그
    ========================================================= */
 .tag-nav {
-  --tag-red: #c4161c;
-  --tag-cloth: #f6f3ec;
   position: fixed;
   top: 56px;
   right: 0;
@@ -102,7 +155,8 @@ body.is-loading .tag-nav {
 
 /* 직조 원단 질감 (가로·세로 실 결) */
 .tag-nav__tag,
-.tag-nav__menu a {
+.tag-nav__menu a,
+.intro__skip {
   background-color: var(--tag-cloth);
   background-image:
     repeating-linear-gradient(0deg, rgba(60, 40, 20, .07) 0 1px, transparent 1px 2px),
@@ -496,6 +550,14 @@ body.is-loading .tag-nav {
 .projects .reveal { transition-duration: 1.1s; }
 .projects .reveal:not(.is-visible) { transform: translateY(40px); }
 
+/* 카드 : 아래에서 위로 하나씩 쑥 올라옴 */
+.projects .card.reveal {
+  transition:
+    opacity .9s var(--ease-out) var(--delay, 0s),
+    transform 1.2s cubic-bezier(.16, 1, .3, 1) var(--delay, 0s);
+}
+.projects .card.reveal:not(.is-visible) { transform: translateY(160px); }
+
 /* =========================================================
    4. PROJECTS
    ========================================================= */
@@ -612,31 +674,42 @@ body.is-loading .tag-nav {
 .footer {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  height: 360px;
+  aspect-ratio: 1920 / 999; /* Figma 1920 × 999 */
+  min-height: 520px;
+  padding-top: 14.79%; /* Figma 상 문장 위치 y 284 / 1920 */
   overflow: hidden;
   background: #fff;
 }
 
 .footer__bg {
   position: absolute;
-  left: 50%;
-  top: -57px;
-  width: 1920px;
-  min-width: 100%;
-  height: 681px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: bottom;
-  transform: translateX(-50%);
   pointer-events: none;
 }
 
-/* 미싱 박음질 : 글자 윤곽을 따라 실밥이 한 땀씩 박히고, 다 박힌 글자는 색이 채워짐 */
+/* 지퍼 닫힘 : 인트로 되감기 */
+.footer__zip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* 미싱 박음질 : 지퍼가 다 잠기면 왼쪽 원단 위에 글자 윤곽을 따라 레드 실이 한 땀씩 박히고,
+   다 박힌 글자는 자수(새틴 스티치)로 채워짐 */
 .footer__emb {
-  position: relative;
-  padding: 0 20px;
+  position: absolute;
+  left: 25%;                 /* 지퍼 왼쪽 원단의 가운데 (주머니 반대편) */
+  top: 50%;
+  width: min(30vw, 580px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .footer__text {
@@ -645,7 +718,7 @@ body.is-loading .tag-nav {
   font-size: 28px;
   line-height: 1.5;
   text-align: center;
-  color: var(--c-ink);
+  color: #fff;
 }
 
 /* SVG 박음질이 준비되면 원래 텍스트는 화면에서만 숨김 (스크린리더용으로 남김) */
@@ -660,19 +733,25 @@ body.is-loading .tag-nav {
 
 .emb {
   display: block;
-  max-width: 100%;
+  width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 .6px 0 rgba(0, 0, 0, .3)); /* 실이 원단 위로 살짝 도톰하게 */
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .75)); /* 실이 원단 위로 도톰하게 올라옴 */
 }
 
-/* 윤곽 박음질이 끝난 글자부터 색이 채워짐 */
+/* 윤곽 박음질이 끝난 글자부터 자수가 채워짐 */
 .emb-fill {
   opacity: 0;
-  transition: opacity .25s ease-out;
+  transition: opacity .35s ease-out;
 }
 
 .emb-fill.is-filled { opacity: 1; }
+
+/* 자수가 채워진 글자의 밑그림 박음질은 새틴 아래로 덮여 사라짐 */
+.emb path.is-covered {
+  opacity: 0;
+  transition: opacity .35s ease-out;
+}
 
 /* =========================================================
    RESPONSIVE
@@ -695,12 +774,14 @@ body.is-loading .tag-nav {
   .projects__list { grid-template-columns: 1fr; max-width: 466px; margin-inline: auto; }
   .card__btns { opacity: 1; transform: none; }
   .card:not(.card--empty) .card__media::after { opacity: .35; }
-  .footer { height: 260px; }
-  .footer__text { font-size: 20px; }
+  /* aspect-ratio 를 끄지 않으면 min-height 가 비율을 타고 min-width(약 922px)로 번져 화면 밖으로 넘침 */
+  .footer { aspect-ratio: auto; min-height: 480px; padding-top: 136px; } /* 284/999 비율 유지 */
+  .footer__emb { left: 23%; width: 38vw; } /* 지퍼와 겹치지 않게 왼쪽 절반 안에 */
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal,
+  .projects .card.reveal,
   .skill__bar i { transition: none; }
 }
