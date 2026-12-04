@@ -17,16 +17,16 @@
   <div class="intro" id="intro" aria-label="로딩 중, 클릭하면 건너뜁니다">
     <canvas class="intro__canvas" id="introCanvas"></canvas>
     <p class="intro__percent" id="introPercent">0 %</p>
-    <!-- 바닥 솔기에 박힌 직조 태그 (INDEX 태그와 같은 원단) — 누르면 인트로를 빠르게 넘김 -->
-    <button class="intro__skip" type="button" aria-label="인트로 건너뛰기">
-      <span class="intro__skip-label">SKIP</span>
+    <!-- SKIP 스티커 — 누르면 인트로를 빠르게 넘김 / 마우스를 올리면 스티커가 펄럭임 -->
+    <button class="intro__skip sticker-btn" type="button" aria-label="인트로 건너뛰기">
+      <img src="images/sticker-skip.webp" alt="" width="200" height="116" />
     </button>
   </div>
 
-  <!-- ===== 고정 메뉴 : 청바지 직조 태그 ===== -->
+  <!-- ===== 고정 메뉴 : INDEX 스티커 ===== -->
   <nav class="tag-nav" id="tagNav" aria-label="포트폴리오 메뉴">
-    <button class="tag-nav__tag" id="tagNavBtn" type="button" aria-expanded="false" aria-controls="tagNavMenu">
-      <span class="tag-nav__label">INDEX</span>
+    <button class="tag-nav__tag sticker-btn" id="tagNavBtn" type="button" aria-expanded="false" aria-controls="tagNavMenu" aria-label="INDEX 메뉴 열기">
+      <img src="images/sticker-index.webp" alt="" width="217" height="120" />
     </button>
     <ul class="tag-nav__menu" id="tagNavMenu">
       <li><a href="#hero">HOME</a></li>
@@ -37,21 +37,33 @@
   </nav>
 
   <main>
-    <!-- ===== 2. 히어로 : 도장 ===== -->
+    <!-- ===== 2. 히어로 : 미싱 박음질 ===== -->
     <section class="hero" id="hero">
+      <h1 class="visually-hidden">DESIGN PORTFOLIO</h1>
       <div class="hero__stage">
-        <img class="hero__bg" src="images/hero-torn.jpg" alt="" />
-        <img class="hero__text" id="heroText" src="images/hero-text.png" alt="DESIGN PORTFOLIO" />
-        <div class="hero__shadow" id="heroShadow"></div>
-        <img class="hero__stamp" id="heroStamp" src="images/stamp.png" alt="" />
+        <img class="hero__bg" src="images/hero-denim.jpg" alt="" />
+        <!-- 단어 윤곽 박음질이 끝나면 글자 안쪽 원단이 눌려 어둡게 스며 나옴 (data-at : 박음질 진행도) -->
+        <img class="hero__fill" src="images/hero-fill-design.webp" alt="" data-at="0.287" />
+        <img class="hero__fill" src="images/hero-fill-portfolio.webp" alt="" data-at="1" />
+        <!-- 원단 위에 레드 실로 박히는 'DESIGN PORTFOLIO' (JS 가 한 땀씩 그림) -->
+        <canvas class="hero__stitch" id="heroStitch" width="792" height="342" aria-hidden="true"></canvas>
+        <span class="hero__needle" id="heroNeedle" aria-hidden="true"><i></i></span>
       </div>
     </section>
 
-    <!-- ===== 3. 소개 ===== -->
+    <!-- ===== 3. 소개 : 스크롤하면 스티커가 붙고 글이 생겨남 ===== -->
     <section class="about" id="about">
+      <div class="about__stickers" aria-hidden="true">
+        <span class="sticker sticker--8ball"><img class="stick" src="images/stickers/8ball.webp" alt="" /></span>
+        <span class="sticker sticker--star"><img class="stick" src="images/stickers/star.webp" alt="" /></span>
+        <span class="sticker sticker--invader"><img class="stick" src="images/stickers/invader.webp" alt="" /></span>
+        <span class="sticker sticker--heart"><img class="stick" src="images/stickers/heart.webp" alt="" /></span>
+        <span class="sticker sticker--newyork"><img class="stick" src="images/stickers/newyork.webp" alt="" /></span>
+      </div>
+
       <div class="about__inner">
         <div class="about__profile">
-          <div class="about__photo reveal" aria-hidden="true"><!-- 프로필 사진 자리 --></div>
+          <div class="about__photo stick"><img src="images/profile.jpg" alt="임연우 프로필 사진" /></div>
           <div class="about__info reveal">
             <p class="about__name">임연우 <span>Yim Yeon Woo</span></p>
             <dl class="about__contact">
@@ -63,67 +75,51 @@
         </div>
 
         <div class="about__content">
-          <h2 class="about__title">
-            <span class="reveal">사용자의 시선으로 문제를 관찰하고</span>
-            <span class="reveal">작은 디테일까지 고민하는 디자이너</span>
+          <!-- 제목 서체(REATIC)는 폰트 파일 재배포가 금지라 이미지로 렌더링 -->
+          <h2 class="about__title reveal">
+            <img src="images/about-title.png" alt="사용자의 시선으로 문제를 관찰하고 작은 디테일까지 고민하는 디자이너" width="696" height="130" />
           </h2>
 
-          <div class="about__cols">
-            <div class="about__col">
-              <div class="about__block">
-                <h3 class="about__label reveal">EDUCATION</h3>
-                <ul class="edu">
-                  <li class="reveal">
-                    <span class="edu__date">2026.12</span>
-                    <p class="edu__desc">[SBS아카데미컴퓨터아트학원]<br />AI 기반 UIUX 웹디자인 &amp; 웹퍼블리셔 양성과정 수료</p>
-                  </li>
-                  <li class="reveal">
-                    <span class="edu__date">2026.12</span>
-                    <p class="edu__desc">중부대학교 경찰행정학과 편입학 및 졸업</p>
-                  </li>
-                  <li class="reveal">
-                    <span class="edu__date">2022.03</span>
-                    <p class="edu__desc">대전대학교 생활체육학과 입학</p>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="about__block about__block--cert">
-                <h3 class="about__label reveal">CERTIFICATE</h3>
-                <ul class="cert">
-                  <li class="reveal">- ACP(Photoshop , Illustrator)</li>
-                  <li class="reveal">- GTQ 그래픽기술자격 2급</li>
-                  <li class="reveal">- 자동차운전면허 1종 보통</li>
-                  <li class="reveal">- 동력수상레저기구조종면허 일반조종 1급</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="about__col">
-              <h3 class="about__label reveal">SKILLS</h3>
-              <ul class="skills">
-                <li class="skill reveal" style="--level: 78.5%">
-                  <span class="skill__icon"><img src="images/skill-ai.png" alt="Illustrator" /></span>
-                  <span class="skill__bar"><i></i></span>
+          <div class="about__row">
+            <div class="about__block">
+              <h3 class="about__label reveal">EDUCATION</h3>
+              <ul class="edu">
+                <li class="reveal">
+                  <span class="edu__date">2026.12</span>
+                  <p class="edu__desc">[SBS아카데미컴퓨터아트학원]<br />AI 기반 UIUX 웹디자인 &amp; 웹퍼블리셔 양성과정 수료</p>
                 </li>
-                <li class="skill reveal" style="--level: 78.5%">
-                  <span class="skill__icon"><img src="images/skill-ps.png" alt="Photoshop" /></span>
-                  <span class="skill__bar"><i></i></span>
+                <li class="reveal">
+                  <span class="edu__date">2026.12</span>
+                  <p class="edu__desc">중부대학교 경찰행정학과 편입학 및 졸업</p>
                 </li>
-                <li class="skill reveal" style="--level: 100%">
-                  <span class="skill__icon skill__icon--figma"><img src="images/skill-figma.png" alt="Figma" /></span>
-                  <span class="skill__bar"><i></i></span>
-                </li>
-                <li class="skill reveal" style="--level: 78.5%">
-                  <span class="skill__icon skill__icon--openai"><span><img src="images/skill-openai.png" alt="OpenAI" /></span></span>
-                  <span class="skill__bar"><i></i></span>
-                </li>
-                <li class="skill reveal" style="--level: 62.4%">
-                  <span class="skill__icon"><img src="images/skill-vscode.png" alt="VS Code" /></span>
-                  <span class="skill__bar"><i></i></span>
+                <li class="reveal">
+                  <span class="edu__date">2022.03</span>
+                  <p class="edu__desc">대전대학교 생활체육학과 입학</p>
                 </li>
               </ul>
             </div>
+
+            <div class="about__block about__block--cert">
+              <h3 class="about__label reveal">CERTIFICATE<span class="sticker sticker--cursor" aria-hidden="true"><img class="stick" src="images/stickers/cursor.webp" alt="" /></span></h3>
+              <ul class="cert">
+                <li class="reveal">- ACP(Photoshop , Illustrator)</li>
+                <li class="reveal">- GTQ 그래픽기술자격 2급</li>
+                <li class="reveal">- 자동차운전면허 1종 보통</li>
+                <li class="reveal">- 동력수상레저기구조종면허 일반조종 1급</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about__skills">
+            <h3 class="about__label reveal">SKILLS<span class="sticker sticker--cherry" aria-hidden="true"><img class="stick" src="images/stickers/cherry.webp" alt="" /></span></h3>
+            <ul class="skills">
+              <li class="skill reveal" style="--level: 78.5%"><span class="skill__name">Adobe Photoshop</span><span class="skill__bar"><i></i></span></li>
+              <li class="skill reveal" style="--level: 63.6%"><span class="skill__name">Visual Studio Code</span><span class="skill__bar"><i></i></span></li>
+              <li class="skill reveal" style="--level: 78.5%"><span class="skill__name">Adobe Illustrator</span><span class="skill__bar"><i></i></span></li>
+              <li class="skill reveal" style="--level: 78.5%"><span class="skill__name">Claude</span><span class="skill__bar"><i></i></span></li>
+              <li class="skill reveal" style="--level: 100%"><span class="skill__name">Figma</span><span class="skill__bar"><i></i></span></li>
+              <li class="skill reveal" style="--level: 67.5%"><span class="skill__name">Codex</span><span class="skill__bar"><i></i></span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -160,18 +156,30 @@
     </section>
   </main>
 
-  <!-- ===== 5. 푸터 ===== -->
+  <!-- ===== 5. 푸터 : 스티커 콜라주 ===== -->
+  <!-- 뒷 배경 스티커가 하나씩 붙은 뒤 마지막으로 오토바이 → 자동차 → 와펜이 붙음 -->
   <footer class="footer" id="footer">
-    <!-- 지퍼 닫힘 연출 : 인트로 되감기 (JS 가 그림) / 지퍼 안쪽은 우선 흰 배경 -->
-    <canvas class="footer__zip" id="footerZip" aria-hidden="true"></canvas>
-    <div class="footer__emb" id="footerEmb">
-      <p class="footer__text">한 땀 한 땀, 사용자를 위해 고민하는 디자이너 임연우</p>
-      <!-- 지퍼가 다 잠기면 JS 가 이 문장을 미싱 박음질 SVG 로 새김 (js/footer-stitch-paths.js) -->
+    <h2 class="visually-hidden">2026 PORTFOLIO</h2>
+    <div class="footer__collage" aria-hidden="true">
+      <div class="footer__bg">
+        <img class="footer__piece stick" src="images/stickers/foot-browser.webp" alt="" width="515" height="388" style="left: 18.698%; top: 0.000%; width: 26.823%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-badminton.webp" alt="" width="433" height="262" style="left: 0.000%; top: 0.000%; width: 22.552%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-gameboy.webp" alt="" width="609" height="343" style="left: 41.927%; top: 0.000%; width: 31.719%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-music.webp" alt="" width="508" height="399" style="left: 73.542%; top: 0.000%; width: 26.458%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-clapper.webp" alt="" width="372" height="497" style="left: 0.000%; top: 18.421%; width: 19.375%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-popcorn.webp" alt="" width="289" height="381" style="left: 10.208%; top: 33.053%; width: 15.052%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-mountain.webp" alt="" width="452" height="301" style="left: 0.000%; top: 68.316%; width: 23.542%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-tv.webp" alt="" width="816" height="646" style="left: 23.542%; top: 32.000%; width: 42.500%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-cat.webp" alt="" width="365" height="235" style="left: 20.104%; top: 25.263%; width: 19.010%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-books.webp" alt="" width="512" height="279" style="left: 63.125%; top: 70.632%; width: 26.667%;" />
+        <img class="footer__piece stick" src="images/stickers/foot-vinyl.webp" alt="" width="332" height="186" style="left: 82.708%; top: 80.421%; width: 17.292%;" />
+      </div>
+      <img class="footer__piece footer__patch stick" src="images/stickers/patch.webp" alt="" width="1218" height="609" style="left: 37.188%; top: 16.000%; width: 63.438%;" />
+      <img class="footer__piece footer__car stick" src="images/stickers/car.webp" alt="" width="529" height="293" style="left: 79.323%; top: 48.105%; width: 27.552%;" />
+      <img class="footer__piece footer__moto stick" src="images/stickers/moto.webp" alt="" width="409" height="316" style="left: 34.375%; top: 9.789%; width: 21.302%;" />
     </div>
   </footer>
 
-  <script src="js/footer-stitch-paths.js"></script>
-  <script src="js/footer-embroidery.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
