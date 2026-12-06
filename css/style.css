@@ -68,6 +68,10 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(8px 12px 10px rgba(0, 0, 0, .45));
 }
 
+/* INDEX 스티커는 펄럭이지 않음 (그림자만 살짝 짙어짐) */
+.tag-nav__tag:hover img,
+.tag-nav__tag:focus-visible img { animation: none; }
+
 .sticker-btn:focus-visible { outline: 2px solid #c4161c; outline-offset: 4px; border-radius: 12px; }
 
 @keyframes sticker-flutter {
@@ -335,31 +339,31 @@ body.is-loading .tag-nav {
 
 .sticker--8ball { left: calc(50 / 1920 * 100%); top: calc(-22 / 950 * 100%); width: calc(369 / 1920 * 100%); transform: scaleX(-1); }
 .sticker--star { left: calc(1639 / 1920 * 100%); top: calc(47 / 950 * 100%); width: calc(131 / 1920 * 100%); }
-.sticker--invader { left: calc(544 / 1920 * 100%); top: calc(658 / 950 * 100%); width: calc(224 / 1920 * 100%); }
+/* 픽셀 캐릭터 : 개인정보 블록 오른쪽에 바짝 붙음 (블록 폭 = 글자 폭) */
+.about__info { position: relative; align-self: flex-start; }
 
-/* 픽셀 캐릭터 : 발끝을 축으로 좌우로 뒤뚱뒤뚱 걸음 */
+/* 자리 이동 없이 발밑을 축으로 좌우로 기우뚱 — 제자리 뒤뚱뒤뚱 */
 .sticker--invader {
+  left: calc(100% + 16px);
+  bottom: 0;
+  width: 130px;
   transform-origin: 50% 100%;
-  animation: invader-waddle 2.4s ease-in-out infinite;
+  animation: invader-waddle 1.2s ease-in-out infinite;
 }
 
 @keyframes invader-waddle {
-  0%, 100% { transform: translateX(0) rotate(0); }
-  12.5% { transform: translateX(6px) translateY(-3px) rotate(6deg); }
-  25% { transform: translateX(12px) rotate(0); }
-  37.5% { transform: translateX(6px) translateY(-3px) rotate(-6deg); }
-  50% { transform: translateX(0) rotate(0); }
-  62.5% { transform: translateX(-6px) translateY(-3px) rotate(-6deg); }
-  75% { transform: translateX(-12px) rotate(0); }
-  87.5% { transform: translateX(-6px) translateY(-3px) rotate(6deg); }
+  0%, 50%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-4px) rotate(-8deg); }
+  75% { transform: translateY(-4px) rotate(8deg); }
 }
 
 .sticker--heart { left: calc(1770 / 1920 * 100%); top: calc(578 / 950 * 100%); width: calc(245 / 1920 * 100%); }
-/* 우표 : 460×478 을 -12.21° 회전 (회전 박스 550.7×564.5 의 가운데) */
+/* 우표 : 370px(1920 기준), -12.21° 회전. 섹션 우측 하단 모서리에서 삐져나오듯 윗부분만 보이게
+   (섹션 오른쪽·바닥 기준으로 붙여서 화면 폭이 줄어도 SKILLS 와 겹치지 않음) */
 .sticker--newyork {
-  left: calc((1537 + 275.35 - 230) / 1920 * 100%);
-  top: calc((640 + 282.25 - 239) / 950 * 100%);
-  width: calc(460 / 1920 * 100%);
+  right: calc(-40 / 1920 * 100%);
+  bottom: calc(-185 / 1920 * 100vw);
+  width: calc(370 / 1920 * 100%);
   transform: rotate(-12.21deg);
 }
 
@@ -398,7 +402,7 @@ body.is-loading .tag-nav {
 .about__photo img {
   position: absolute;
   left: calc(-18 / 403 * 100%);
-  top: 0;
+  top: calc(-15.5 / 496 * 100%);
   width: calc(437 / 403 * 100%);
   max-width: none;
   height: calc(562 / 496 * 100%);
@@ -485,24 +489,26 @@ body.is-loading .tag-nav {
 
 .skill__name { width: 147px; }
 
+/* 게이지 : 빈 부분은 흐린 테두리, 채운 부분은 흰색 (Figma 100 × 2.19, 채움 길이 = --level)
+   — 0.5px 테두리는 일반 모니터에서 뭉개져 꽉 찬 막대처럼 보여서 1px 흐린 테두리로 구분 */
 .skill__bar {
   position: relative;
   width: 100px;
-  height: 2.2px;
-  border: .5px solid #fff;
+  height: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4);
 }
 
 .skill__bar i {
   position: absolute;
-  left: -.5px;
-  top: -.5px;
-  bottom: -.5px;
+  left: 0;
+  top: 0;
+  bottom: 0;
   width: 0;
   background: #fff;
   transition: width 2s var(--ease-out);
 }
 
-.skill.is-filled .skill__bar i { width: calc(var(--level) + 1px); }
+.skill.is-filled .skill__bar i { width: var(--level); }
 
 /* 스크롤 등장 (촤라락) */
 .reveal {
@@ -662,11 +668,14 @@ body.is-loading .tag-nav {
   pointer-events: none;
 }
 
+/* Figma 처럼 그림자 없이 붙음
+   rotate(--r) 는 transform 과 별개로 적용돼서 붙는 연출이 끝나도 Figma 각도대로 기울어진 채로 남음 */
 .footer__piece {
-  --rest-shadow: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); /* 그림자는 원본 이미지에 이미 있음 */
+  --rest-shadow: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
   position: absolute;
   height: auto;
   max-width: none;
+  rotate: var(--r, 0deg);
 }
 
 /* 앞에 붙는 큰 스티커 (와펜 · 자동차 · 오토바이) 는 덮개 위에 */
@@ -695,6 +704,11 @@ body.is-loading .tag-nav {
   .projects__list { grid-template-columns: 1fr; max-width: 466px; margin-inline: auto; }
   .card__btns { opacity: 1; transform: none; }
   .card:not(.card--empty) .card__media::after { opacity: .35; }
+}
+
+/* 아주 좁은 화면 : 옆에 둘 자리가 없어 이름 줄 오른쪽 빈 공간으로 올림 */
+@media (max-width: 480px) {
+  .sticker--invader { left: auto; right: 0; bottom: auto; top: -6px; width: 70px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

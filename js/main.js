@@ -257,7 +257,7 @@
   const stitchCanvas = document.getElementById('heroStitch');
   const needle = document.getElementById('heroNeedle');
   const heroFills = [...document.querySelectorAll('.hero__fill')];
-  const SEW_DURATION = 6000;  // 전체 박음질 시간
+  const SEW_DURATION = 4000;  // 전체 박음질 시간
   const STITCH_MS = 32;       // 한 땀 간격 — 미싱처럼 '타닥타닥' 끊어서 박힘
   const STITCH_BOX = { x: 440, y: 262, w: 792, h: 342, iw: 1672, ih: 941 }; // 원단 이미지 안 글자 영역
   let heroStarted = false;
@@ -271,11 +271,25 @@
     return cx.getImageData(0, 0, img.width, img.height).data;
   };
 
+  // file:// 로 열면 브라우저가 이미지 픽셀 읽기(getImageData)를 막음 → data URI 판(js/hero-stitch-data.js)으로 다시 시도
+  const loadStitchFallback = () =>
+    new Promise((resolve, reject) => {
+      if (window.HERO_STITCH_DATA) { resolve(window.HERO_STITCH_DATA); return; }
+      const s = document.createElement('script');
+      s.src = 'js/hero-stitch-data.js';
+      s.onload = () => resolve(window.HERO_STITCH_DATA);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+
+  const readStitchPixels = (stitchSrc, orderSrc) =>
+    Promise.all([loadImage(stitchSrc), loadImage(orderSrc)])
+      .then(([stitchImg, orderImg]) => [imageData(stitchImg), imageData(orderImg), stitchImg]);
+
   // 박음질 데이터 : 실이 있는 픽셀을 박히는 순서대로 정렬
-  const stitchData = Promise.all([loadImage('images/hero-stitch.png'), loadImage('images/hero-stitch-order.png')])
-    .then(([stitchImg, orderImg]) => {
-      const color = imageData(stitchImg);
-      const ord = imageData(orderImg);
+  const stitchData = readStitchPixels('images/hero-stitch.png', 'images/hero-stitch-order.png')
+    .catch(() => loadStitchFallback().then((d) => readStitchPixels(d.stitch, d.order)))
+    .then(([color, ord, stitchImg]) => {
       const list = [];
       for (let i = 0; i < color.length / 4; i++) {
         if (color[i * 4 + 3] > 0) list.push(i);
@@ -373,7 +387,7 @@
   const about = document.getElementById('about');
   const aboutStickers = [
     about.querySelector('.about__photo'),
-    ...about.querySelectorAll('.about__stickers .stick'),
+    ...about.querySelectorAll('.about__stickers .stick, .about__info .stick'),
     ...about.querySelectorAll('.about__label .stick'),
   ];
   new IntersectionObserver(
