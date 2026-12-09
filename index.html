@@ -13,16 +13,6 @@
 </head>
 <body class="is-loading">
 
-  <!-- ===== 1. 인트로 : 지퍼 로딩 ===== -->
-  <div class="intro" id="intro" aria-label="로딩 중, 클릭하면 건너뜁니다">
-    <canvas class="intro__canvas" id="introCanvas"></canvas>
-    <p class="intro__percent" id="introPercent">0 %</p>
-    <!-- SKIP 스티커 — 누르면 인트로를 빠르게 넘김 / 마우스를 올리면 스티커가 펄럭임 -->
-    <button class="intro__skip sticker-btn" type="button" aria-label="인트로 건너뛰기">
-      <img src="images/sticker-skip.webp" alt="" width="200" height="116" />
-    </button>
-  </div>
-
   <!-- ===== 고정 메뉴 : INDEX 스티커 ===== -->
   <nav class="tag-nav" id="tagNav" aria-label="포트폴리오 메뉴">
     <button class="tag-nav__tag sticker-btn" id="tagNavBtn" type="button" aria-expanded="false" aria-controls="tagNavMenu" aria-label="INDEX 메뉴 열기">
@@ -37,21 +27,36 @@
   </nav>
 
   <main>
-    <!-- ===== 2. 히어로 : 미싱 박음질 ===== -->
+    <!-- ===== 1. 히어로 : 스티커 콜라주 ===== -->
+    <!-- 뒷 배경 스티커가 하나씩 붙은 뒤 오토바이 → 자동차 → 와펜 → (다 붙으면) INDEX 스티커 등장 -->
     <section class="hero" id="hero">
       <h1 class="visually-hidden">DESIGN PORTFOLIO</h1>
-      <div class="hero__stage">
-        <img class="hero__bg" src="images/hero-denim.jpg" alt="" />
-        <!-- 단어 윤곽 박음질이 끝나면 글자 안쪽 원단이 눌려 어둡게 스며 나옴 (data-at : 박음질 진행도) -->
-        <img class="hero__fill" src="images/hero-fill-design.webp" alt="" data-at="0.287" />
-        <img class="hero__fill" src="images/hero-fill-portfolio.webp" alt="" data-at="1" />
-        <!-- 원단 위에 레드 실로 박히는 'DESIGN PORTFOLIO' (JS 가 한 땀씩 그림) -->
-        <canvas class="hero__stitch" id="heroStitch" width="792" height="342" aria-hidden="true"></canvas>
-        <span class="hero__needle" id="heroNeedle" aria-hidden="true"><i></i></span>
+      <div class="hero__collage" aria-hidden="true">
+        <!-- Figma(1869:337) 배치 그대로 — 1920 × 950 기준 %, --r : 스티커 회전 각도 / 순서 = Figma 레이어 순서(뒤 → 앞) -->
+        <div class="hero__bg">
+          <img class="hero__piece stick" src="images/stickers/footer/music.webp" alt="" width="377" height="324" style="left: 72.552%; top: -9.368%; width: 30.677%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/badminton.webp" alt="" width="375" height="386" style="left: -2.539%; top: -10.966%; width: 23.854%; --r: 25.59deg;" />
+          <img class="hero__piece stick" src="images/stickers/footer/tv.webp" alt="" width="360" height="333" style="left: 15.019%; top: 26.421%; width: 54.473%; --r: 15.17deg;" />
+          <img class="hero__piece stick" src="images/stickers/footer/hiking.webp" alt="" width="379" height="343" style="left: -11.875%; top: 53.474%; width: 39.115%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/books.webp" alt="" width="418" height="312" style="left: 61.875%; top: 68.737%; width: 33.750%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/movie.webp" alt="" width="342" height="336" style="left: -4.844%; top: 16.000%; width: 30.938%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/uiux.webp" alt="" width="376" height="310" style="left: 19.049%; top: -4.755%; width: 27.292%; --r: 27.18deg;" />
+          <img class="hero__piece stick" src="images/stickers/footer/cat.webp" alt="" width="397" height="264" style="left: 19.010%; top: 23.053%; width: 20.677%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/vinyl.webp" alt="" width="402" height="278" style="left: 82.292%; top: 79.579%; width: 20.938%;" />
+          <img class="hero__piece stick" src="images/stickers/footer/game.webp" alt="" width="295" height="318" style="left: 42.550%; top: -32.540%; width: 32.224%; --r: -78.78deg;" />
+        </div>
+        <!-- Figma(1869:378) : 와펜 · 자동차 · 오토바이 -->
+        <img class="hero__piece hero__patch stick" src="images/stickers/patch.webp" alt="" width="1218" height="609" style="left: 37.188%; top: 16.000%; width: 63.438%;" />
+        <img class="hero__piece hero__car stick" src="images/stickers/footer/car.webp" alt="" width="429" height="237" style="left: 79.323%; top: 48.105%; width: 27.552%;" />
+        <img class="hero__piece hero__moto stick" src="images/stickers/footer/moto.webp" alt="" width="398" height="308" style="left: 34.375%; top: 9.789%; width: 21.302%;" />
       </div>
+      <!-- SKIP 스티커 : 붙는 동안만 보임. 누르면 눌린 뒤 떨어지고 남은 스티커가 한 번에 붙음 -->
+      <button class="hero__skip sticker-btn" id="heroSkip" type="button" aria-label="스티커 연출 건너뛰기">
+        <img src="images/sticker-skip.webp" alt="" width="200" height="116" />
+      </button>
     </section>
 
-    <!-- ===== 3. 소개 : 스크롤하면 스티커가 붙고 글이 생겨남 ===== -->
+    <!-- ===== 2. 소개 : 스크롤하면 스티커가 붙고 글이 생겨남 ===== -->
     <section class="about" id="about">
       <div class="about__stickers" aria-hidden="true">
         <span class="sticker sticker--8ball"><img class="stick" src="images/stickers/8ball.webp" alt="" /></span>
@@ -126,7 +131,7 @@
       </div>
     </section>
 
-    <!-- ===== 4. 프로젝트 ===== -->
+    <!-- ===== 3. 프로젝트 ===== -->
     <section class="projects" id="projects">
       <div class="projects__inner">
         <h2 class="projects__title reveal">Portfolio Project</h2>
@@ -157,28 +162,14 @@
     </section>
   </main>
 
-  <!-- ===== 5. 푸터 : 스티커 콜라주 ===== -->
-  <!-- 뒷 배경 스티커가 하나씩 붙은 뒤 마지막으로 오토바이 → 자동차 → 와펜이 붙음 -->
+  <!-- ===== 4. 푸터 : 미싱 박음질 ===== -->
   <footer class="footer" id="footer">
     <h2 class="visually-hidden">2026 PORTFOLIO</h2>
-    <div class="footer__collage" aria-hidden="true">
-      <!-- Figma(1869:337) 배치 그대로 — 1920 × 950 기준 %, --r : 스티커 회전 각도 / 순서 = Figma 레이어 순서(뒤 → 앞) -->
-      <div class="footer__bg">
-        <img class="footer__piece stick" src="images/stickers/footer/music.webp" alt="" width="377" height="324" style="left: 72.552%; top: -9.368%; width: 30.677%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/badminton.webp" alt="" width="375" height="386" style="left: -2.539%; top: -10.966%; width: 23.854%; --r: 25.59deg;" />
-        <img class="footer__piece stick" src="images/stickers/footer/tv.webp" alt="" width="360" height="333" style="left: 15.019%; top: 26.421%; width: 54.473%; --r: 15.17deg;" />
-        <img class="footer__piece stick" src="images/stickers/footer/hiking.webp" alt="" width="379" height="343" style="left: -11.875%; top: 53.474%; width: 39.115%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/books.webp" alt="" width="418" height="312" style="left: 61.875%; top: 68.737%; width: 33.750%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/movie.webp" alt="" width="342" height="336" style="left: -4.844%; top: 16.000%; width: 30.938%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/uiux.webp" alt="" width="376" height="310" style="left: 19.049%; top: -4.755%; width: 27.292%; --r: 27.18deg;" />
-        <img class="footer__piece stick" src="images/stickers/footer/cat.webp" alt="" width="397" height="264" style="left: 19.010%; top: 23.053%; width: 20.677%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/vinyl.webp" alt="" width="402" height="278" style="left: 82.292%; top: 79.579%; width: 20.938%;" />
-        <img class="footer__piece stick" src="images/stickers/footer/game.webp" alt="" width="295" height="318" style="left: 42.550%; top: -32.540%; width: 32.224%; --r: -78.78deg;" />
-      </div>
-      <!-- Figma(1869:378) : 와펜 · 자동차 · 오토바이 -->
-      <img class="footer__piece footer__patch stick" src="images/stickers/patch.webp" alt="" width="1218" height="609" style="left: 37.188%; top: 16.000%; width: 63.438%;" />
-      <img class="footer__piece footer__car stick" src="images/stickers/footer/car.webp" alt="" width="429" height="237" style="left: 79.323%; top: 48.105%; width: 27.552%;" />
-      <img class="footer__piece footer__moto stick" src="images/stickers/footer/moto.webp" alt="" width="398" height="308" style="left: 34.375%; top: 9.789%; width: 21.302%;" />
+    <div class="footer__stage">
+      <img class="footer__bg" src="images/footer-denim.jpg" alt="" />
+      <!-- 원단 위에 레드 실로 박히는 '2026 PORTFOLIO' (스크롤해서 푸터가 보이면 JS 가 한 땀씩 그림) -->
+      <canvas class="footer__stitch" id="footerStitch" width="794" height="343" aria-hidden="true"></canvas>
+      <span class="footer__needle" id="footerNeedle" aria-hidden="true"><i></i></span>
     </div>
   </footer>
 
